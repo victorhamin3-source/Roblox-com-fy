@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jumpscare!</title>
+  <style>
+    body {
+      background: black;
+      color: white;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    #scare-img {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw; height: 100vh;
+      z-index: 9999;
+      background: black;
+      justify-content: center;
+      align-items: center;
+    }
+    #scare-img img {
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+    #scare-text {
+      margin-top: 40vh;
+      font-size: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="scare-text">Apasă oriunde pe ecran pentru o surpriză!</div>
+  <div id="scare-img">
+    <img src="https://i.imgur.com/1z6W3c7.png" alt="Jumpscare">
+  </div>
+  <audio id="scare-audio" src="https://cdn.pixabay.com/audio/2022/10/16/audio_12bfe6fa0c.mp3"></audio>
+  <script>
+    document.body.onclick = function() {
+      document.getElementById('scare-text').style.display = 'none';
+      var scareImg = document.getElementById('scare-img');
+      scareImg.style.display = 'flex';
+      var audio = document.getElementById('scare-audio');
+      audio.play();
+      setTimeout(function() {
+        scareImg.style.display = 'none';
+        document.getElementById('scare-text').style.display = 'block';
+      }, 2500);
+    };
+  </script>
+</body>
+</html>
